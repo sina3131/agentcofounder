@@ -41,6 +41,9 @@ describe("Pi launch", () => {
       );
       expect(args).toContain("--offline");
       expect(args).toContain("--no-context-files");
+      expect(args.filter((argument) => argument === "--extension")).toHaveLength(2);
+      expect(args.some((argument) => argument.endsWith("protected-paths.ts"))).toBe(true);
+      expect(args.some((argument) => argument.endsWith("harness-hooks.ts"))).toBe(true);
       expect(args).not.toContain("--print");
       expect(args).not.toContain("--approve");
       expect(args[args.indexOf("--thinking") + 1]).toBe("off");
